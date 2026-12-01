@@ -10,6 +10,7 @@ graph TD
     B -->|SQLModel / Supabase Client| C[(Supabase PostgreSQL + RLS)]
     B -->|Webhook / API| D[PT Mahir Payment]
     B -->|SMTP / API| E[Resend / Mailhog]
+```
 
 ## 🛠️ Tech Stack Wajib
 1. Frontend: React 18, Vite, TypeScript, Tailwind CSS v4, React Query (TanStack), React Router v6.
