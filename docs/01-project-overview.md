@@ -21,6 +21,7 @@ graph TD
 
 ## 📂 Struktur Folder Repositori (Monorepo)
 
+```text
 redline-lms/
 ├── apps/
 │   ├── web/                  # Frontend
@@ -41,4 +42,5 @@ redline-lms/
 │       ├── tests/
 │       └── pyproject.toml
 └── docs/                     # 16 File ini
+```
 
