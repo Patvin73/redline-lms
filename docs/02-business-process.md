@@ -66,6 +66,7 @@ flowchart TD
     classDef default fill:#1a2130,stroke:#6f86b8,stroke-width:2px,color:#e9eef7;
     classDef mitra fill:#212a3c,stroke:#3ecf8e,stroke-width:2px,color:#e9eef7;
     class C mitra;
+```
 
 ### 3.2 Tanggung Jawab Utama
 
@@ -92,6 +93,7 @@ flowchart TD
     end
     G3 --> S1
     G2 --> S1
+```
 
 - Business Rules: Wajib centang UU PDP (Pasal 26 MoU). Token expire 24 jam.
 
@@ -105,6 +107,7 @@ flowchart TD
     S4 --> S5[Lock Kuota 30 Menit]
     S5 --> S6[Generate Invoice]
     S6 -.->|Deteksi Referral| G1[Catat referred_by_gilba_id]
+```
 
 - Business Rules: Kuota lepas otomatis jika timeout 30 menit. Enrolment belum aktif sampai bayar.
 
@@ -122,6 +125,7 @@ sequenceDiagram
     S->>S: Verifikasi Signature
     S->>S: Hitung 55% (Gilba) / 45% (Redline)
     S-->>L: Email Kwitansi & Akses LMS Aktif
+```
 
 - Business Rules: Webhook wajib diverifikasi signature-nya. Pembagian dana dihitung otomatis oleh sistem saat status berubah PAID.
 
@@ -146,6 +150,7 @@ flowchart TD
     end
     G3 --> S1
     L4 --> S2
+```
 
 - Business Rules: Sistem memblokir unggahan Evidence jika status provider_selections kosong. Gilba hanya boleh memilih 1-2 Opsi (Sesuai Metadata v6).
 
@@ -159,6 +164,7 @@ flowchart TD
     T2 -- Tidak --> T4[Set: NOT YET + Feedback]
     T3 --> S2[Sistem Cek Kelulusan]
     T4 --> L2[Learner Reassessment Maks 2x]
+```
 
 - Business Rules: Trainer menilai berdasarkan Practical Outcome wajib. Maksimal reassessment adalah 2 kali (Pasal 15.5 MoU).
 
@@ -170,6 +176,7 @@ flowchart LR
     C --> D[Kirim Email ke Learner]
     D --> E[Verifikasi Publik via QR]
     E -.->|Admin Cabut| F[Status: REVOKED]
+```
 
 - Business Rules: Sertifikat digenerate otomatis. Admin dapat mencabut sertifikat jika ada kecurangan (Pasal 13.9 MoU).
 

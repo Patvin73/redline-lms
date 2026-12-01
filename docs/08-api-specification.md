@@ -16,6 +16,7 @@
   "message": "Data berhasil diambil",
   "data": { ... } // Atau array [ ... ]
 }
+```
 
 ### 1.2. Error Response
 ```json
@@ -29,6 +30,7 @@
     ]
   }
 }
+```
 
 ### 1.3. Status Codes
 ---
@@ -57,6 +59,7 @@ Code	Meaning
   "full_name": "Budi Santoso",
   "consent": true // WAJIB TRUE (UU PDP MoU Pasal 26)
 }
+```
 
 - Business Logic: Jika consent = false, return 400. Simpan consent_at timestamp di database
 
@@ -70,6 +73,7 @@ Code	Meaning
   "email": "user@example.com",
   "password": "Password123!"
 }
+```
 
 - Response (200):
 ```json
@@ -86,6 +90,7 @@ Code	Meaning
     }
   }
 }
+```
 
 ### 2.3. Get Current User
 
@@ -103,6 +108,7 @@ Code	Meaning
     "consent_at": "2026-11-29T10:00:00Z"
   }
 }
+```
 
 ## 3. 3. Curriculum & Course (F2)
 
@@ -123,6 +129,7 @@ Code	Meaning
     "total_sessions": 19
   }
 }
+```
 
 ### 3.2. Get Sessions (by Module)
 
@@ -144,6 +151,7 @@ Code	Meaning
     }
   ]
 }
+```
 
 ### 3.3. Get Session Options (A/B/C/D)
 
@@ -160,6 +168,7 @@ Response (200):
     { "id": "uuid-d", "option_code": "D", "theme": "Low-resource simulation", "activity_text": "Classroom taped-floor stage plan..." }
   ]
 }
+```
 
 ## 4. Admin — Bulk Import (F2)
 
@@ -176,6 +185,7 @@ Response (200):
   "message": "Berhasil import 19 sesi.",
   "data": { "inserted": 19, "failed": 0 }
 }
+```
 
 - Error (400): Jika ada baris CSV yang gagal, kembalikan array details berisi baris ke berapa & errornya.
 
@@ -191,6 +201,7 @@ Response (200):
   "course_id": "uuid",
   "intake_id": "uuid"
 }
+```
 
 - Business Logic: Jika Learner dirujuk oleh Gilba (dari URL referral), sistem otomatis mengisi referred_by_gilba_id.
 
@@ -212,6 +223,7 @@ Response (200):
     }
   ]
 }
+```
 
 ## 6. Gilba — Provider Selection (F3)
 
@@ -228,6 +240,7 @@ Response (200):
     { "enrolment_id": "uuid", "learner_name": "Budi", "progress": 45, "needs_selection": true }
   ]
 }
+```
 
 ### 6.2. Select Practical Option
 
@@ -238,6 +251,7 @@ Response (200):
 {
   "option_ids": ["uuid-a", "uuid-d"] // Min 1, Max 2
 }
+```
 
 - Response (200):
 ```json
@@ -245,6 +259,7 @@ Response (200):
   "success": true,
   "message": "Opsi berhasil disimpan. Learner sekarang dapat mengunggah evidence."
 }
+```
 
 - Business Logic:
 
@@ -266,6 +281,7 @@ Response (200):
   "success": true,
   "data": { "evidence_id": "uuid", "status": "PENDING" }
 }
+```
 
 - Business Logic (CRITICAL): Jika provider_selections untuk session_id ini belum ada, return 403 Forbidden: "Menunggu pemilihan opsi dari Gilba".
 
@@ -288,6 +304,7 @@ Response (200):
     }
   ]
 }
+```
 
 ### 7.3. Grade Evidence
 
@@ -299,6 +316,7 @@ Body:
   "decision": "SATISFACTORY", // atau "NOT_YET"
   "feedback": "Sangat baik dalam menerapkan K3."
 }
+```
 
 Response (200): {"success": true, "message": "Penilaian berhasil disimpan"}
 
@@ -319,6 +337,7 @@ Response (200): {"success": true, "message": "Penilaian berhasil disimpan"}
   "enrolment_id": "uuid",
   "type": "TRAINING" // atau "ASSESSMENT"
 }
+```
 
 - Response (200):
 ```json
@@ -330,6 +349,7 @@ Response (200): {"success": true, "message": "Penilaian berhasil disimpan"}
     "payment_url": "https://pt-mahir.com/pay/xxx"
   }
 }
+```
 
 ### 8.2. Webhook (PUBLIC)
 
@@ -372,6 +392,7 @@ Response (200): {"success": true, "message": "Penilaian berhasil disimpan"}
     "issued_at": "2026-06-01T00:00:00Z"
   }
 }
+```
 
 - Response (200 - Revoked):
 ```json
@@ -379,6 +400,7 @@ Response (200): {"success": true, "message": "Penilaian berhasil disimpan"}
   "success": true,
   "data": { "status": "REVOKED", "reason": "Kecurangan bukti kompetensi" }
 }
+```
 
 ### 9.4. Revoke Certificate
 
@@ -400,6 +422,7 @@ Response (200): {"success": true, "message": "Penilaian berhasil disimpan"}
     { "id": "uuid", "title": "Pembayaran Berhasil", "message": "Akses kelas telah dibuka.", "is_read": false, "created_at": "..." }
   ]
 }
+```
 
 ### 10.2. Mark as Read
 

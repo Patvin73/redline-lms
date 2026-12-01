@@ -9,6 +9,7 @@ CREATE TABLE users (
     consent_at TIMESTAMPTZ, -- Untuk UU PDP
     created_at TIMESTAMPTZ DEFAULT NOW()
 );
+```
 
 ## 2. Tabel Kurikulum - Metadata v6
 ```sql
@@ -27,6 +28,7 @@ CREATE TABLE activity_options (
     option_code CHAR(1) CHECK (option_code IN ('A', 'B', 'C', 'D')),
     activity_text TEXT NOT NULL
 );
+```
 
 ## 3. Tabel Transaksional
 ```sql
@@ -47,4 +49,5 @@ CREATE TABLE evidence (
     attempt_count INTEGER DEFAULT 1,
     created_at TIMESTAMPTZ DEFAULT NOW()
 );
+```
 

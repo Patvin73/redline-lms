@@ -1,5 +1,3 @@
-### 📄 `docs/11-notification-system.md`
-```markdown
 # Notification System
 
 ## 1. Trigger & Aksi (Event-Driven)
@@ -22,6 +20,7 @@ CREATE TABLE notifications (
     is_read BOOLEAN DEFAULT FALSE,
     created_at TIMESTAMPTZ DEFAULT NOW()
 );
+```
 
 ## Aturan Notifikasi Time-Lock
 

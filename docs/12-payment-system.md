@@ -1,5 +1,3 @@
-### 📄 `docs/12-payment-system.md`
-```markdown
 # Payment System (PT Mahir)
 
 ## 1. Alur Data
@@ -23,9 +21,11 @@ CREATE TABLE payments (
     gateway_ref VARCHAR(255), -- ID dari PT Mahir
     paid_at TIMESTAMPTZ
 );
+```
 
 ## 3. Logika Split Revenue (Python)
 
+```python
 def calculate_revenue_split(payment_amount: float, referred_by_gilba_id: str):
     if not referred_by_gilba_id:
         return {"redline": payment_amount, "gilba": 0}
@@ -33,4 +33,5 @@ def calculate_revenue_split(payment_amount: float, referred_by_gilba_id: str):
     gilba_share = payment_amount * 0.55
     redline_share = payment_amount * 0.45
     return {"redline": redline_share, "gilba": gilba_share}
+```
 

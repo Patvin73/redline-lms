@@ -1,5 +1,3 @@
-### 📄 `docs/10-permission-matrix.md`
-```markdown
 # Permission Matrix & RLS Policies
 
 ## 1. Matriks Hak Akses (RBAC)
@@ -35,3 +33,4 @@ USING (auth.uid() = user_id);
 CREATE POLICY "Trainer view all evidence"
 ON evidence FOR SELECT
 USING (auth.jwt() ->> 'role' = 'TRAINER');
+```

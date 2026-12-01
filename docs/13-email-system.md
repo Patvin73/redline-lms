@@ -1,5 +1,3 @@
-### 📄 `13-email-system.md`
-```markdown
 # Email System
 
 - **Library:** `fastapi-mail`

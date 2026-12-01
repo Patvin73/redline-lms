@@ -11,6 +11,7 @@ sequenceDiagram
     L->>S: Buka Sesi 2.1
     S-->>L: Tampilkan Opsi A
     L->>S: Upload Evidence
+```
 
 ## 2. Flow Asesmen & Reassessment
 ```mermaid
@@ -21,3 +22,4 @@ flowchart TD
     C -- Tidak --> E[Status: NOT_YET]
     E --> F[Learner Reassessment]
     F --> B
+```

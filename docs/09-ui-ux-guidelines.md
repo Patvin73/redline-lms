@@ -97,21 +97,27 @@ Gunakan *utility* Tailwind yang mereferensikan CSS variables di atas.
 >
   Simpan Data
 </button>
+```
 
-## Tombol Ghost (Secondary)
+### Tombol Ghost (Secondary)
 
+```jsx
 <button className="px-4 py-2 rounded-lg font-semibold text-sm border border-[var(--line-2)] text-[var(--txt-2)] hover:text-[var(--txt)] hover:border-[var(--accent)] transition-all">
   Batal
 </button>
+```
 
-## Card Modul
+### Card Modul
 
+```jsx
 <div className="bg-[var(--surface)] border border-[var(--line)] rounded-[10px] p-5 hover:border-[var(--line-2)] transition-colors">
   <h3 className="text-sm font-semibold text-[var(--txt)]">Judul Modul</h3>
 </div>
+```
 
-## Badge Status (WAJIB gunakan varian "-soft")
+### Badge Status (WAJIB gunakan varian "-soft")
 
+```jsx
 // Satisfactory (Hijau)
 <span className="px-2.5 py-1 text-xs font-semibold rounded-full"
       style={{ background: 'var(--green-soft)', color: 'var(--green)' }}>
@@ -123,48 +129,56 @@ Gunakan *utility* Tailwind yang mereferensikan CSS variables di atas.
       style={{ background: 'var(--amber-soft)', color: 'var(--amber)' }}>
   Menunggu
 </span>
+```
 
-## Avatar
+### Avatar
 
+```jsx
 <div className="w-10 h-10 rounded-full grid place-items-center font-bold text-xs"
      style={{ background: 'var(--avatar-grad)', color: 'var(--avatar-txt)' }}>
   AR
 </div>
+```
 
-## Hero Section (Course Header)
+### Hero Section (Course Header)
 
+```jsx
 <section className="relative overflow-hidden rounded-[20px] p-8"
          style={{ background: 'var(--hero-grad)', boxShadow: 'var(--shadow)' }}>
   <h1 style={{ color: 'var(--hero-txt)' }}>Certificate IV in Training...</h1>
   <p style={{ color: 'var(--hero-txt-2)' }}>TAE40122</p>
 </section>
+```
 
-## Responsive Breakpoints
+### Responsive Breakpoints
 
-Breakpoint	Ukuran	Perilaku
-mobile	< 640px	Search bar disembunyikan, modul jadi 1 kolom, tombol lebih kecil.
-tablet	641px - 900px	Tombol Help disembunyikan, sidebar collapsible.
-desktop	901px - 1180px	Layout standar, 2 kolom untuk stat.
-wide	> 1180px	Konten di-center dengan max-width: 1180px.
+| Breakpoint | Ukuran | Perilaku |
+| :--- | :--- | :--- |
+| Mobile | < 640px | Search bar disembunyikan, modul menjadi 1 kolom, tombol lebih kecil. |
+| Tablet | 641px–900px | Tombol Help disembunyikan, sidebar dapat di-collapse. |
+| Desktop | 901px–1180px | Layout standar, 2 kolom untuk statistik. |
+| Wide | > 1180px | Konten di-center dengan max-width: 1180px. |
 
-## Typography
+### Typography
 
-Elemen	Tailwind Class	Catatan
-Font Family	font-sans	Wajib import Inter dari Google Fonts.
-Heading 1 (Hero)	text-2xl md:text-[26px] font-bold	Hanya di halaman Course.
-Heading 2 (Section)	text-sm font-semibold	Judul panel ("Filter Modules").
-Body	text-sm	Default ukuran teks.
-Meta (Kecil)	text-xs text-[var(--txt-3)]	Timestamp, tipe unit, dsb.
+| Elemen | Tailwind Class | Catatan |
+| :--- | :--- | :--- |
+| Font Family | `font-sans` | Wajib import Inter dari Google Fonts. |
+| Heading 1 (Hero) | `text-2xl md:text-[26px] font-bold` | Hanya di halaman Course. |
+| Heading 2 (Section) | `text-sm font-semibold` | Judul panel ("Filter Modules"). |
+| Body | `text-sm` | Ukuran teks default. |
+| Meta (Kecil) | `text-xs text-[var(--txt-3)]` | Timestamp, tipe unit, dan sebagainya. |
 
-## Micro-interactions & Animation
+### Micro-interactions & Animation
 
-Interaksi	| Durasi	| CSS
-Hover Tombol/Card	| 200ms	| transition-all duration-200
-Buka Drawer	| 280ms	| cubic-bezier(.2,.8,.3,1)
-Buka Popover	| 180ms	| popIn animation
-Loading Skeleton	| 1.4s	| shine animation (loop)
-Toast Muncul	| 280ms	| toastIn
-Toast Hilang	| 220ms	| toastOut
+| Interaksi | Durasi | CSS |
+| :--- | :--- | :--- |
+| Hover Tombol/Card | 200ms | `transition-all duration-200` |
+| Buka Drawer | 280ms | `cubic-bezier(.2,.8,.3,1)` |
+| Buka Popover | 180ms | `popIn` animation |
+| Loading Skeleton | 1.4s | `shine` animation (loop) |
+| Toast Muncul | 280ms | `toastIn` |
+| Toast Hilang | 220ms | `toastOut` |
 
 ## Accessibility Rules
 
